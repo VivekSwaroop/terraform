@@ -1,6 +1,6 @@
 resource "aws_instance" "ec2-instance" {
-  ami           = "ami-0b4f379183e5706b9"
-  instance_type = "t3.micro"
+  ami                    = "ami-0b4f379183e5706b9"
+  instance_type          = "t3.micro"
   vpc_security_group_ids = [aws_security_group.roboshop.id]
 
   tags = {
@@ -9,16 +9,16 @@ resource "aws_instance" "ec2-instance" {
 }
 
 resource "aws_security_group" "roboshop" {
-  name        = "roboshop-all-aws"
-  description = "Allow TLS inbound traffic"
+  name        = var.sg-name
+  description = var.sg-description
   #vpc_id      = "${aws_vpc.main.id}"
 
   ingress {
     description = "Allow all ports"
-    from_port   = 0
+    from_port   = var.inbound_from_port
     to_port     = 0
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.cidr_blocks
   }
 
   egress {
